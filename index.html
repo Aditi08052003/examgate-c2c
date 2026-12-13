@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamGate | C2C Exam Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>ExamGate</h1>
+    <div id="user-bar" class="hidden">
+      <span id="user-info"></span>
+      <button id="logout-btn" class="btn-secondary">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- AUTH SECTION -->
+    <section id="auth-section" class="card auth-card">
+      <h2 id="auth-title">Login</h2>
+      <form id="auth-form">
+        <input type="email" id="email" placeholder="Email Address" required />
+        <input type="password" id="password" placeholder="Password (min 6 chars)" required />
+        <div id="role-group" class="hidden">
+          <label for="role">Register as:</label>
+          <select id="role">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+          </select>
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn-primary full-width">Login</button>
+      </form>
+      <p class="toggle-text">
+        <span id="toggle-msg">Don't have an account?</span>
+        <a href="#" id="toggle-auth-mode">Sign Up</a>
+      </p>
+      <p id="auth-error" class="error-msg"></p>
+    </section>
+
+    <!-- TEACHER DASHBOARD -->
+    <section id="teacher-section" class="hidden">
+      <div class="card">
+        <h2>Create New Exam</h2>
+        <form id="create-exam-form">
+          <input type="text" id="exam-title" placeholder="Exam Title (e.g., Data Structures Mid-Term)" required />
+          <div class="row">
+            <input type="number" id="exam-duration" placeholder="Duration (Mins)" min="1" required />
+            <input type="text" id="allowed-emails" placeholder="Allowed Student Emails (comma-separated)" required />
+          </div>
+
+          <!-- BULK JSON UPLOAD BOX -->
+          <div class="bulk-upload-box">
+            <div class="bulk-header">
+              <label for="bulk-json-file"><strong>Bulk Upload Questions (.json)</strong></label>
+              <button type="button" id="download-sample-btn" class="btn-link">Download Sample JSON</button>
+            </div>
+            <input type="file" id="bulk-json-file" accept=".json" />
+            <small>Upload a JSON file to auto-fill questions below, or build/edit them manually.</small>
+          </div>
+
+          <div id="questions-builder"></div>
+
+          <div class="form-actions">
+            <button type="button" id="add-question-btn" class="btn-secondary">+ Add Question Manually</button>
+            <button type="submit" class="btn-primary">Publish Exam</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2>Student Progress & Scores</h2>
+          <button type="button" id="refresh-results-btn" class="btn-secondary">Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Exam</th>
+              <th>Student Email</th>
+              <th>Score</th>
+              <th>Submitted At</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-results-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="student-section" class="hidden">
+      <div id="student-dashboard-view" class="card">
+        <h2>Assigned Exams</h2>
+        <div id="assigned-exams-list"></div>
+      </div>
+
+      <!-- ACTIVE EXAM ROOM -->
+      <div id="exam-room-view" class="card hidden">
+        <div class="exam-header">
+          <h2 id="active-exam-title"></h2>
+          <div class="timer-badge">Time Left: <span id="timer-display">00:00</span></div>
+        </div>
+        <form id="take-exam-form">
+          <div id="exam-questions-container"></div>
+          <button type="submit" class="btn-primary">Submit Exam</button>
+        </form>
+      </div>
+
+      <!-- RESULT & ANSWER KEY REVIEW -->
+      <div id="exam-review-view" class="card hidden">
+        <h2>Exam Completed</h2>
+        <p class="score-banner" id="final-score-text"></p>
+        <div id="answer-key-container"></div>
+        <button id="back-to-dashboard-btn" class="btn-primary">Back to Dashboard</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
